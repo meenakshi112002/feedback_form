@@ -1,0 +1,74 @@
+<div class="admin-container">
+
+  <!-- HEADER -->
+  <div class="admin-header">
+    <h1>Feedback Questions</h1>
+
+    <div class="header-actions">
+      <!-- Feedback Details Icon -->
+      <button class="icon-btn" (click)="goToFeedbackDetails()" title="View Feedback Details">
+        <span class="material-icons" (click)="goToAnalytics()" >analytics</span>
+      </button>
+
+      <button class="add-btn" (click)="openAddForm()">＋ Add Question</button>
+    </div>
+  </div>
+
+  <!-- ADD QUESTION MODAL -->
+  <div class="modal" *ngIf="showAddForm">
+    <div class="modal-card">
+      <h2>Add New Question</h2>
+
+      <input [(ngModel)]="newQuestion" placeholder="Enter question" />
+
+      <div class="options-input">
+        <input [(ngModel)]="newOptions[0]" placeholder="Option 1" />
+        <input [(ngModel)]="newOptions[1]" placeholder="Option 2" />
+        <input [(ngModel)]="newOptions[2]" placeholder="Option 3" />
+        <input [(ngModel)]="newOptions[3]" placeholder="Option 4" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="primary" (click)="addQuestion()">Save</button>
+        <button class="secondary" (click)="closeAddForm()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTIONS LIST -->
+  <div class="question-card" *ngFor="let q of questions">
+
+    <!-- VIEW MODE -->
+    <div *ngIf="editQuestionId !== q.id">
+      <h3 [class.inactive]="!q.active">{{ q.question }}</h3>
+
+      <ul>
+        <li *ngFor="let opt of q.options">{{ opt }}</li>
+      </ul>
+
+      <div class="actions">
+        <button class="edit" (click)="startEdit(q)">Edit</button>
+        <button class="danger" *ngIf="q.active" (click)="deactivateQuestion(q.id)">Deactivate</button>
+        <button class="success" *ngIf="!q.active" (click)="reactivateQuestion(q.id)">Reactivate</button>
+      </div>
+    </div>
+
+    <!-- EDIT MODE -->
+    <div *ngIf="editQuestionId === q.id">
+      <input [(ngModel)]="editQuestionText" />
+
+      <div class="options-input">
+        <input [(ngModel)]="editOptions[0]" />
+        <input [(ngModel)]="editOptions[1]" />
+        <input [(ngModel)]="editOptions[2]" />
+        <input [(ngModel)]="editOptions[3]" />
+      </div>
+
+      <div class="actions">
+        <button class="primary" (click)="saveEdit()">Save</button>
+        <button class="secondary" (click)="cancelEdit()">Cancel</button>
+      </div>
+    </div>
+
+  </div>
+</div>

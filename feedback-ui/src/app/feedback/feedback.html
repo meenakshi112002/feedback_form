@@ -1,0 +1,31 @@
+<!-- CAMERA PANEL -->
+<div *ngIf="!showQuestions" class="camera-panel bg">
+  <div class="overlay">
+    <h2>Detecting your face…</h2>
+    <p>Please look straight at the camera</p>
+
+    <app-camera-capture
+      (captured)="startFeedback($event)">
+    </app-camera-capture>
+  </div>
+</div>
+
+<!-- QUESTIONS PANEL -->
+<div *ngIf="showQuestions && currentQuestion" class="questions-panel bg">
+  <div class="overlay">
+
+    <h1 class="question-text">
+      {{ currentQuestion.question }}
+    </h1>
+
+    <div class="options">
+      <button
+        *ngFor="let opt of currentQuestion.options"
+        (click)="selectOption(opt)"
+        [class.active]="answers[currentQuestion.id!] === opt">
+        {{ opt }}
+      </button>
+    </div>
+
+  </div>
+</div>

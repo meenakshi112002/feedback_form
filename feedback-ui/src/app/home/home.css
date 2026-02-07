@@ -1,0 +1,49 @@
+.home-container {
+  width: 100vw;
+  height: 100vh;
+  background-image: url('/assets/bg1.jpg'); /* ✅ absolute path from src root */
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative; /* needed for absolute positioning of top-right icon */
+}
+
+
+
+/* Top-right three-dot menu */
+.admin-menu {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 32px;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+  transition: 0.3s;
+}
+
+.admin-menu:hover {
+  color: #ffcc00;
+}
+
+/* Center Feedback button */
+.feedback-btn {
+  padding: 20px 60px;
+  font-size: 28px;
+  border: none;
+  border-radius: 12px;
+  background-color: rgba(25, 118, 210, 0.85); /* semi-transparent */
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.feedback-btn:hover {
+  background-color: rgba(21, 101, 192, 0.85);
+}

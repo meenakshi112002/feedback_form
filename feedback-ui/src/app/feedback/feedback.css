@@ -1,0 +1,91 @@
+/* COMMON BACKGROUND */
+.bg {
+  height: 100vh;
+  width: 100%;
+  background-image: url('/assets/img/bg4.jpg'); /* 👈 your image */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* DARK GLASS OVERLAY */
+.overlay {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  border-radius: 20px;
+  padding: 40px 50px;
+  width: 90%;
+  max-width: 900px;
+  color: white;
+  text-align: center;
+}
+
+/* CAMERA PANEL */
+.camera-panel h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.camera-panel p {
+  font-size: 18px;
+  opacity: 0.85;
+  margin-bottom: 25px;
+}
+
+/* QUESTION TEXT */
+.question-text {
+  font-size: 34px;
+  margin-bottom: 40px;
+  line-height: 1.4;
+}
+
+/* OPTIONS GRID */
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+/* OPTION BUTTONS */
+.options button {
+  padding: 26px 20px;
+  font-size: 22px;
+  font-weight: 600;
+  border-radius: 16px;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #222;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* ACTIVE OPTION */
+.options button.active {
+  background: #4CAF50;
+  color: white;
+  box-shadow: 0 0 18px rgba(76, 175, 80, 0.8);
+  transform: scale(1.04);
+}
+
+/* TOUCH FEEDBACK */
+.options button:active {
+  transform: scale(0.96);
+}
+
+/* MOBILE / SMALL SCREEN */
+@media (max-width: 600px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .question-text {
+    font-size: 26px;
+  }
+
+  .options button {
+    font-size: 20px;
+    padding: 22px;
+  }
+}

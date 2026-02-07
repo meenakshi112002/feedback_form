@@ -1,0 +1,60 @@
+<!-- TOOLBAR: Date Range Picker -->
+<div class="toolbar">
+  <label>
+    From:
+    <input
+      type="date"
+      [(ngModel)]="fromDate"
+      (change)="onFromDateChange()">
+  </label>
+
+  <label>
+    To:
+    <input
+      type="date"
+      [(ngModel)]="toDate"
+      [disabled]="!fromDate"
+      [min]="fromDate"
+      (change)="onToDateChange()">
+  </label>
+
+  <button class="icon" (click)="printPage()">🖨</button>
+  <button class="icon" (click)="downloadExcel()">📥</button>
+</div>
+
+<hr>
+
+<div class="layout">
+
+  <!-- LEFT: Feedback list -->
+  <div class="content">
+    <div *ngFor="let day of data" class="day-section">
+      <h2>{{ day.date }}</h2>
+
+      <div *ngFor="let resp of day.responses" class="card">
+        <div class="header">
+          <span>{{ resp.createdAt | date:'short' }}</span>
+          <img
+            class="thumb"
+            [src]="resp.imageBase64"
+            (click)="openImage(resp.imageBase64)">
+        </div>
+
+        <table>
+          <tr *ngFor="let qa of resp.responses">
+            <td class="q">{{ qa.question }}</td>
+            <td class="a">{{ qa.answer }}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Large image preview -->
+  <div class="side-image" *ngIf="selectedImage">
+    <h3>User Image</h3>
+    <img [src]="selectedImage">
+    <button class="close-btn" (click)="closeImage()">✖</button>
+  </div>
+
+</div>

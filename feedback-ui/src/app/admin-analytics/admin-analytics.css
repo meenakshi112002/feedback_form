@@ -1,0 +1,97 @@
+/* TOOLBAR */
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.toolbar input {
+  padding: 5px 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.icon {
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* LAYOUT */
+.layout {
+  display: flex;
+  gap: 20px;
+}
+
+/* LEFT CONTENT */
+.content {
+  flex: 3;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.day-section {
+  margin-bottom: 20px;
+}
+
+.card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.q {
+  font-weight: bold;
+  width: 70%;
+}
+
+.a {
+  color: green;
+}
+
+/* RIGHT SIDE IMAGE */
+.side-image {
+  flex: 1;
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 6px;
+  position: sticky;
+  top: 10px;
+  height: fit-content;
+  text-align: center;
+}
+
+.side-image img {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 6px;
+}
+
+.close-btn {
+  margin-top: 10px;
+  background: #f44336;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
